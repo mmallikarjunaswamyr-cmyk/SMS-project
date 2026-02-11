@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Details</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-bg">
+
+    <!-- Navigation Bar -->
+    <nav class="dashboard-nav">
+        <div class="nav-left">
+            <img src="/kle.jpg" class="nav-logo" alt="Logo">
+            <span class="nav-title">Student Portal</span>
+        </div>
+        <div class="nav-right">
+            <a href="/dashboard.html" class="logout-btn" style="border-color: #2563eb; color: #2563eb;">Back</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1 class="welcome-text">Attendance Breakdown</h1>
+
+        <!-- Summary Section -->
+        <div class="stats-grid">
+             <div class="card" style="text-align: center;">
+                <h3>Overall Attendance</h3>
+                <div class="attendance-circle">
+                    <span>85%</span>
+                </div>
+                <p style="color: #666; margin-top: 10px;">You are doing well!</p>
+            </div>
+            <div class="card">
+                <h3>Statistics</h3>
+                <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                    <li style="padding: 10px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                        <span>Total Classes Conducted</span>
+                        <strong>60</strong>
+                    </li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                        <span>Classes Attended</span>
+                        <strong style="color: #2ecc71;">51</strong>
+                    </li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                        <span>Classes Missed</span>
+                        <strong style="color: #ff4757;">9</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Subject Wise Breakdown -->
+        <h2 class="section-title">Subject-wise Attendance</h2>
+        <div class="course-list">
+            <!-- Python -->
+            <div class="course-card" style="border-top-color: #2563eb;">
+                <div class="course-header">
+                    <h3>Python</h3>
+                    <span class="badge" style="background: #dbeafe; color: #1e40af;">90%</span>
+                </div>
+                <p>18/20 Classes Attended</p>
+            </div>
+            <!-- Java -->
+            <div class="course-card" style="border-top-color: #ff9f43;">
+                <div class="course-header">
+                    <h3>Java</h3>
+                    <span class="badge" style="background: #ffeaa7; color: #d35400;">80%</span>
+                </div>
+                <p>16/20 Classes Attended</p>
+            </div>
+             <!-- Web Dev -->
+            <div class="course-card" style="border-top-color: #2ecc71;">
+                <div class="course-header">
+                    <h3>Web Dev</h3>
+                    <span class="badge" style="background: #d5f5e3; color: #27ae60;">85%</span>
+                </div>
+                <p>17/20 Classes Attended</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

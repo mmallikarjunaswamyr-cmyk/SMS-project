@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-bg">
+
+    <!-- Navigation Bar -->
+    <nav class="dashboard-nav">
+        <div class="nav-left">
+            <img src="/kle.jpg" class="nav-logo" alt="Logo">
+            <span class="nav-title">Student Portal</span>
+        </div>
+        <div class="nav-right">
+            <a href="/logout.html" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1 class="welcome-text">Welcome back, Student!</h1>
+
+        <!-- Stats & Graph Section -->
+        <div class="stats-grid">
+            <div class="card chart-card">
+                <h3>Academic Performance</h3>
+                <canvas id="performanceChart"></canvas>
+            </div>
+            <div class="card info-card" onclick="window.location.href='/attendance-details.html'" style="cursor: pointer;">
+                <h3>Attendance</h3>
+                <div class="attendance-circle">
+                    <span>85%</span>
+                </div>
+                <p>Great job! Keep it up.</p>
+            </div>
+        </div>
+
+        <!-- Courses Section -->
+        <h2 class="section-title">My Courses</h2>
+        <div class="course-list">
+            <div class="course-card" onclick="window.location.href='/course-details.html?course=Python&progress=75&scored=75&total=100&color=%232563eb'" style="cursor: pointer; border-top-color: #2563eb;">
+                <div class="course-header">
+                    <h3>Python</h3>
+                    <span class="badge" style="background: #dbeafe; color: #1e40af;">In Progress</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px;">
+                    <span>Progress: 75%</span>
+                    <span style="color: #666;">75/100 Marks</span>
+                </div>
+                <div class="progress-bar"><div class="fill" style="width: 75%; background: #2563eb;"></div></div>
+            </div>
+            <div class="course-card" onclick="window.location.href='/course-details.html?course=Java&progress=90&scored=90&total=100&color=%23ff9f43'" style="cursor: pointer; border-top-color: #ff9f43;">
+                <div class="course-header">
+                    <h3>Java</h3>
+                    <span class="badge" style="background: #ffeaa7; color: #d35400;">Good</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px;">
+                    <span>Progress: 90%</span>
+                    <span style="color: #666;">90/100 Marks</span>
+                </div>
+                <div class="progress-bar"><div class="fill" style="width: 90%; background: #ff9f43;"></div></div>
+            </div>
+            <div class="course-card" onclick="window.location.href='/course-details.html?course=Web%20Dev&progress=40&scored=40&total=100&color=%232ecc71'" style="cursor: pointer; border-top-color: #2ecc71;">
+                <div class="course-header">
+                    <h3>Web Dev</h3>
+                    <span class="badge" style="background: #d5f5e3; color: #27ae60;">Average</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px;">
+                    <span>Progress: 40%</span>
+                    <span style="color: #666;">40/100 Marks</span>
+                </div>
+                <div class="progress-bar"><div class="fill" style="width: 40%; background: #2ecc71;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Python', 'Java', 'Web Dev', 'C++', 'DS'],
+                datasets: [{
+                    label: 'Quiz Scores',
+                    data: [85, 90, 70, 60, 88],
+                    backgroundColor: ['#2563eb', '#ff9f43', '#2ecc71', '#9b59b6', '#ff6b6b'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Python Course Details</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="dashboard-bg">
+
+    <!-- Navigation Bar -->
+    <nav class="dashboard-nav">
+        <div class="nav-left">
+            <img src="/kle.jpg" class="nav-logo" alt="Logo">
+            <span class="nav-title">Student Portal</span>
+        </div>
+        <div class="nav-right">
+            <a href="/dashboard.html" class="logout-btn" style="border-color: #2563eb; color: #2563eb;">Back</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1 class="welcome-text" id="course-title">Python Programming</h1>
+
+        <!-- Overall Progress Section -->
+        <div class="card" style="margin-bottom: 30px;">
+            <h3>Course Progress</h3>
+            <div style="display: flex; justify-content: space-between; margin: 15px 0 5px;">
+                <strong id="progress-percent">75% Completed</strong>
+                <span style="color: #666;" id="progress-text">75/100 Marks</span>
+            </div>
+            <div class="progress-bar" style="height: 15px;">
+                <div class="fill" id="progress-fill" style="width: 75%"></div>
+            </div>
+        </div>
+
+        <!-- Detailed Lesson List -->
+        <h2 class="section-title">Assessments & Grades</h2>
+        <div class="card">
+            <ul style="list-style: none; padding: 0;">
+                
+                <!-- Completed Lessons -->
+                <li style="padding: 15px; border-bottom: 1px solid #eee; display: flex; align-items: center;">
+                    <span style="color: #2ecc71; font-weight: bold; margin-right: 15px; font-size: 18px;">&#10004;</span>
+                    <div>
+                        <div style="font-weight: bold; color: #333;">1. Quiz 1: Basics</div>
+                        <div style="font-size: 12px; color: #888;">Score: 25/25</div>
+                    </div>
+                </li>
+                <li style="padding: 15px; border-bottom: 1px solid #eee; display: flex; align-items: center;">
+                    <span style="color: #2ecc71; font-weight: bold; margin-right: 15px; font-size: 18px;">&#10004;</span>
+                    <div>
+                        <div style="font-weight: bold; color: #333;">2. Assignment: Data Types</div>
+                        <div style="font-size: 12px; color: #888;">Score: 20/25</div>
+                    </div>
+                </li>
+                <!-- (Skipping lessons 3-14 for brevity in this demo) -->
+                <li style="padding: 15px; border-bottom: 1px solid #eee; display: flex; align-items: center;">
+                    <span style="color: #2ecc71; font-weight: bold; margin-right: 15px; font-size: 18px;">&#10004;</span>
+                    <div>
+                        <div style="font-weight: bold; color: #333;">3. Midterm Exam</div>
+                        <div style="font-size: 12px; color: #888;">Score: 30/50</div>
+                    </div>
+                </li>
+
+                <!-- Pending Lessons -->
+                <li style="padding: 15px; border-bottom: 1px solid #eee; display: flex; align-items: center; background-color: #f9f9f9;">
+                    <span style="color: #ccc; margin-right: 15px; font-size: 18px;">&#128274;</span> <!-- Lock Icon -->
+                    <div style="flex-grow: 1;">
+                        <div style="font-weight: bold; color: #555;">4. Final Project</div>
+                        <div style="font-size: 12px; color: #4facfe;">Pending Grading</div>
+                    </div>
+                    <button style="padding: 8px 16px; background: #999; color: white; border: none; border-radius: 5px; cursor: not-allowed;">Locked</button>
+                </li>
+                <li style="padding: 15px; display: flex; align-items: center; opacity: 0.6;">
+                    <span style="color: #ccc; margin-right: 15px; font-size: 18px;">&#128274;</span>
+                    <div style="font-weight: bold; color: #666;">5. Final Exam</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Read data passed from the dashboard URL
+        const params = new URLSearchParams(window.location.search);
+        const course = params.get('course');
+        
+        if (course) {
+            const progress = params.get('progress') || 0;
+            const scored = params.get('scored') || 0;
+            const total = params.get('total') || 0;
+            const color = params.get('color') || '#2563eb';
+
+            document.getElementById('course-title').innerText = course + ' Programming';
+            document.getElementById('progress-percent').innerText = progress + '% Completed';
+            document.getElementById('progress-text').innerText = scored + '/' + total + ' Marks';
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            // Apply dynamic colors
+            document.getElementById('progress-fill').style.backgroundColor = color;
+            const backBtn = document.querySelector('.logout-btn');
+            backBtn.style.borderColor = color;
+            backBtn.style.color = color;
+        }
+    </script>
+</body>
+</html>
